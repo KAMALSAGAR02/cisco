@@ -1,0 +1,53 @@
+#include <stdio.h>
+
+int main() {
+    int d[4], p[3], h[7], r[7], syndrome = 0;
+
+    printf("Enter 4 data bits (0 or 1): ");
+    for (int i = 0; i < 4; i++) {
+        scanf("%d", &d[i]);
+    }
+
+    for (int i = 0; i < 3; i++) {
+        if (i == 0) p[i] = d[0] ^ d[1] ^ d[3]; 
+        if (i == 1) p[i] = d[0] ^ d[2] ^ d[3]; 
+        if (i == 2) p[i] = d[1] ^ d[2] ^ d[3]; 
+    }
+
+
+    h[0] = p[0]; h[1] = p[1]; h[2] = d[0];
+    h[3] = p[2]; h[4] = d[1]; h[5] = d[2]; h[6] = d[3];
+
+
+    printf("Hamming code: ");
+    for (int i = 0; i < 7; i++) {
+        printf("%d ", h[i]);
+    }
+    printf("\n");
+
+ 
+    printf("Enter received 7-bit code: ");
+    for (int i = 0; i < 7; i++) {
+        scanf("%d", &r[i]);
+    }
+
+   
+    int s1 = r[0] ^ r[2] ^ r[4] ^ r[6]; 
+    int s2 = r[1] ^ r[2] ^ r[5] ^ r[6];
+    int s3 = r[3] ^ r[4] ^ r[5] ^ r[6]; 
+    syndrome = s1 + (s2 << 1) + (s3 << 2); 
+    if (syndrome == 0) {
+        printf("No error detected.\n");
+    } else {
+        printf("Error at bit position: %d\n", syndrome);
+
+        r[syndrome - 1] ^= 1;
+        printf("Corrected code: ");
+        for (int i = 0; i < 7; i++) {
+            printf("%d ", r[i]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
